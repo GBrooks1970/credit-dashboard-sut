@@ -17,6 +17,42 @@ an independent re-review (CDS-18). Phase 3 (API) is closed: its exit gate was me
 service validates every request against the contract (CDS-19) and serves all 36 operations (test control, CDS-21; the business operations, CDS-25); a clean Schemathesis run (CDS-23) and the Serenity/JS harness (CDS-22: 60 `@api` executions of 33 scenarios and outlines against the live service) are `verify` steps; the Phase 3 exit gate was met on 10 October 2026 (DR-058). The React UI (CDS-31 to CDS-36) is served by the service; the 44 `@ui` scenarios and outlines (59 executions) run against it, with 216 component tests and 128 axe-core scans (64 pages and states, in light and dark; zero violations) and 294 layout checks. Phase 5 (defects and evidence) is closed: its exit gate was met on 20 October 2026 (DR-067): all 30 bug flags are implemented and proved (`npm run check:bug-flags`: 30 of 30 caught for the stated reason), the visual checks run against Linux CI baselines, and the Serenity report is published beside the board. The independent review of the UI and the harness (CDS-38), a confirmation pass on its fixes, and the fixes to both are done; so are an independent review of the Phase 5 additions (CDS-48), its fixes and a confirmation pass with a second round of fixes (DR-068, which also lists the limits that remain). **The project is closed (23 October 2026): nothing is open, the stretch profile pages and the container image are deferred, and no successor session is expected.** See 'SDD workflow' below and
 [`DOCS/backlog.md`](DOCS/backlog.md).
 
+## Development Workflow
+
+**This project is closed.** The documentation pilot leaves the completed phases,
+deferred items and exit decisions intact. Ask the owner before reopening work.
+Read the [SDD workflow](#sdd-workflow) and [decision register](DOCS/decision-register.md),
+including DR-041 for plans and DR-067 for the final phase gate.
+
+Use these questions when starting, resuming or delegating an item.
+
+  - **What is current?** Reconcile the [backlog](DOCS/backlog.md), [plan index](DOCS/implementation-plans/_index.md),
+    branch, open PRs and latest test evidence. Resolve disagreements before editing.
+  - **Is a plan needed?** Save a proportionate design for substantive changes, including
+    policy, dependencies and documentation. Record why an exemption applies for read-only
+    investigation, planning, spelling fixes that preserve meaning, factual status updates
+    and routine logs or handovers. Existing permissions and checks still apply.
+  - **Who approved this version?** Use the [plan template](DOCS/templates/implementation-plan.template.md).
+    Save and index the design, present it in full and stop. After explicit owner approval,
+    record the decision and commit the plan and index before implementation.
+  - **Can work continue?** Verify the project, item, version, approved scope and decision
+    commit each time. A selected backlog item or batch instruction is insufficient.
+    If evidence is missing, ask the maintainer for the exact decision. Stop on conflicts,
+    superseded plans or material changes. Present revisions for fresh approval.
+    An unattended worker must report the blocker and skip dependent work.
+
+Follow [Checks](#checks) for prerequisites and additional suites. With Node from
+`.nvmrc`, the pinned Python packages and .NET SDK installed, run `npm ci` then
+`npm run verify`. Check applicable CI jobs and preserve the recorded phase gates.
+
+Request a separate owner decision for each merge. Check the resulting commit and CI.
+Append the actual outcome, differences and evidence to the plan. Reconcile the index,
+backlog and generated board where affected. Keep outstanding acceptance checks visible.
+For handover, link the [implementation log](DOCS/implementation-logs/) and
+[walkthrough evidence](DOCS/walkthroughs/) where available. Give the revision, checks,
+blockers, next permitted action and outstanding owner decisions. Keep private evidence
+with the maintainer.
+
 ## What is here
 
 | Path | What it is |

@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-08T14:54Z
-updated: 2026-12-08T14:58Z
+updated: 2026-12-08T18:11Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: LIFECYCLE-PILOTS
-status: in-progress
+status: implemented
 approved: "2026-12-08"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-08"
+delivered-by: project owner
+pull-request: https://github.com/GBrooks1970/credit-dashboard-sut/pull/147
+merge-commit: 8e1f44dab2e9c666e9dff7a223336c727478b845
 language: en-GB
 ---
 
@@ -79,4 +82,17 @@ completed and all 14 `npm run verify` steps passed. The two .NET suites passed
 `npm audit --omit=dev` reported none. Dependency versions are unchanged.
 
 Record the merge decision and resulting verification here before marking delivery.
+The project remains closed.
+
+### 8 December 2026 · Verified delivery
+
+The project owner merged [PR 147](https://github.com/GBrooks1970/credit-dashboard-sut/pull/147)
+at 16:34:00 UTC. The resulting tree at [`8e1f44d`](https://github.com/GBrooks1970/credit-dashboard-sut/commit/8e1f44dab2e9c666e9dff7a223336c727478b845)
+matches the reviewed revision. A clean checkout confirmed navigation from the README
+to the local plan, decision register, checks and closure rules.
+
+The [main run](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/48107524188)
+passed verification, UI, bug-flag proof, report generation, site assembly and deployment.
+All 30 implemented flags were caught for their stated reasons. The documentation diff
+did not trigger the separate visual workflow. Delivery stayed within the approved scope.
 The project remains closed.

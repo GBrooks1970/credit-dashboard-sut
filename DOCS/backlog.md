@@ -1,5 +1,5 @@
 ---
-version: 85
+version: 86
 created: 2026-10-14T15:28Z
 project: credit-dashboard-sut
 type: backlog
@@ -10,8 +10,8 @@ language: en-GB
 
 **Project closed (2026-10-23).** Every item above is Done (48 of 48, the board agrees). The independent review of the Phase 5 additions (CDS-48), its two rounds of fixes and the confirmation pass are merged (DR-068); the final commit is the one the published site and its report are stamped with. The narrating terminal handover is v22 (FINAL), in `session-notes/` at the portfolio root. **Deferred, with reasons (nothing is open):** the stretch profile pages and the container image (not part of the exit gate, DR-067 D2; each would be a new project phase); the review items A-22, R2-B-13, R2-B-17 and R2-B-19 (recorded as deferred at the Phase 5 gate, DR-067); the process-group kill of timed-out flag-proof catchers (a hung catcher can leave its children running; found by CDS-48, not needed for the evidence); the semantic-rule misses (UI specification section 9, DR-068: they are limits of the rules, and the real pages pass); and the owner's repository settings (protect `main`, Actions may open pull requests, Dependabot alerts), which are not code.
 
-**Version:** 85 (the project is closed, 2026-10-23: terminal handover v22 FINAL)
-**Last Updated:** 2026-10-23
+**Version:** 86 (the project is closed, 2026-10-23: terminal handover v22 FINAL). Version 86 lists two unauthorised candidates after closure; the project stays closed and the board is unchanged.
+**Last Updated:** 2026-12-12
 **Based on:** the Phase 0 pack in this folder and the first session handover (`session-notes/credit-dashboard-sut_session-notes_v1_*`)
 
 This backlog is the source of truth for status. It moved here from the portfolio's Phase 0 pack when this repository was seeded (CDS-09, 5 October 2026); paths below that name Phase 0 files refer to that pack.
@@ -99,6 +99,18 @@ This backlog is the source of truth for status. It moved here from the portfolio
 | `CDS-46` | The flag proof's reset call crashed on a dropped connection (main CI red twice, 2026-10-19); retry on a new connection, a named stop, service logs kept on failure | Tooling | — | HIGH | — | Done 2026-10-20 |
 | `CDS-48` | Independent review of the Phase 5 additions (P3 to P6: the UI flags, the visual check, the report and site jobs) by a fresh-context agent, findings handled as CDS-38 was (decision brief 14 D1 option 2); the project is closed after it (D2) | Tooling | — | HIGH | `CDS-45` | Done 2026-10-23 |
 | `CDS-47` | The Serenity JSON is overwritten by any other Cucumber run (the flag proof, a named-feature run): only a whole `api` or `ui` run should write it (found by the Phase 5 gate's full run; decision brief 14 D4) | Tooling | — | MEDIUM | — | Done 2026-10-21 |
+
+## Candidates after closure (not authorised)
+
+Raised on 2026-12-12 by the portfolio verdict-script survey (P-15), [section 2.1](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md#21-gates-found-to-pass-on-empty-or-missing-input), read at main `8e1f44d`. Neither is started or authorised. Each needs the owner to reopen the project or record an exception, then an implementation plan and approval. They are kept out of the phase tables, so the board and the closure are unchanged.
+
+| ID | Ticket | Type | Tier | Status |
+| --- | --- | --- | --- | --- |
+| `CDS-C1` | The bug-flag proof passes with an empty registry or none implemented | Tooling | MEDIUM | Candidate, not authorised |
+| `CDS-C2` | `check-report` passes when the manifest and the report are both empty | Tooling | LOW | Candidate, not authorised |
+
+- **CDS-C1.** `test-harnesses/harness-serenity/src/flags/prove-flags.ts` judges every flag that `fixtures/bug-flags.json` marks implemented and sets the exit code from the flags it judged. With no flags, or none marked implemented, it prints `0 of 0` caught and exits 0. Phase 5's exit (30 of 30 caught, CDS-45) is the project's main evidence, so an emptied or mis-filtered registry would leave that proof green. Suggested: fail when fewer flags are judged than the registry's implemented count, and when that count is zero without a named filter; add a test that feeds an empty registry and expects failure.
+- **CDS-C2.** `test-harnesses/harness-serenity/scripts/check-report.ts` builds its expected scenarios from the feature files each profile's paths match, and reads the recorded results from `reports/serenity/<profile>`, returning nothing when that folder is missing. If the paths match no feature files and no results were recorded, expected and recorded are both empty and it reports no problems. Suggested: fail when a profile expects zero scenarios, with a test that passes empty inputs and expects failure.
 
 ## Items
 

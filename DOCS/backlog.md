@@ -1,5 +1,5 @@
 ---
-version: 86
+version: 87
 created: 2026-10-14T15:28Z
 project: credit-dashboard-sut
 type: backlog
@@ -102,15 +102,19 @@ This backlog is the source of truth for status. It moved here from the portfolio
 
 ## Candidates after closure (not authorised)
 
-Raised on 2026-12-12 by the portfolio verdict-script survey (P-15), [section 2.1](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md#21-gates-found-to-pass-on-empty-or-missing-input), read at main `8e1f44d`. Neither is started or authorised. Each needs the owner to reopen the project or record an exception, then an implementation plan and approval. They are kept out of the phase tables, so the board and the closure are unchanged.
+Raised on 2026-12-12 by the portfolio verdict-script survey (P-15), [section 2.1](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md#21-gates-found-to-pass-on-empty-or-missing-input), read at main `8e1f44d`. CDS-C3 and CDS-C4 were added on 2026-12-13 by batch 2. None is started or authorised. Each needs the owner to reopen the project or record an exception, then an implementation plan and approval. They are kept out of the phase tables, so the board and the closure are unchanged.
 
 | ID | Ticket | Type | Tier | Status |
 | --- | --- | --- | --- | --- |
 | `CDS-C1` | The bug-flag proof passes with an empty registry or none implemented | Tooling | MEDIUM | Candidate, not authorised |
 | `CDS-C2` | `check-report` passes when the manifest and the report are both empty | Tooling | LOW | Candidate, not authorised |
+| `CDS-C3` | The run, report and UI-exit gates are untested with missing or empty input | Tooling | MEDIUM | Candidate, not authorised |
+| `CDS-C4` | Eight consistency and contract checks have no bad-input test | Tooling | LOW | Candidate, not authorised |
 
 - **CDS-C1.** `test-harnesses/harness-serenity/src/flags/prove-flags.ts` judges every flag that `fixtures/bug-flags.json` marks implemented and sets the exit code from the flags it judged. With no flags, or none marked implemented, it prints `0 of 0` caught and exits 0. Phase 5's exit (30 of 30 caught, CDS-45) is the project's main evidence, so an emptied or mis-filtered registry would leave that proof green. Suggested: fail when fewer flags are judged than the registry's implemented count, and when that count is zero without a named filter; add a test that feeds an empty registry and expects failure.
 - **CDS-C2.** `test-harnesses/harness-serenity/scripts/check-report.ts` builds its expected scenarios from the feature files each profile's paths match, and reads the recorded results from `reports/serenity/<profile>`, returning nothing when that folder is missing. If the paths match no feature files and no results were recorded, expected and recorded are both empty and it reports no problems. Suggested: fail when a profile expects zero scenarios, with a test that passes empty inputs and expects failure.
+- **CDS-C3.** Added 2026-12-13 from P-15 batch 2, read at `8e1f44d` and re-checked at `079b797`, under the owner-approved [batch 2 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-12_p15-phase1-batch2-sort-remaining-rows.md). Three gates decide whether a run produced evidence, and none is tested with bad input. `test-harnesses/harness-serenity/scripts/run.mjs` fails when no scenario finished or a named feature file is missing; `scripts/report.mjs` fails when a report folder is missing or both profiles wrote the same file; `src/exit/exit-checks.ts` (`check:ui-exit`) fails when the target filter matches nothing or the counts differ from 128 scans and 294 layout checks. The seeded-bug proof exercises `exit-checks` with real defects in CI, but nothing feeds any of the three an empty or missing input and expects failure. Suggested: a test per gate for each of those inputs.
+- **CDS-C4.** Added 2026-12-13, as CDS-C3. Eight checks fail only on drift they can see, and none has a bad-input test: `fixtures/schema-check.mjs` (only its `whyTooGeneric` helper is tested), `src/exit/semantic-rules.ts` (five of its rules have no bad-input case), `tools/check-gherkin.py`, `tools/mock-smoke.mjs`, `tools/client-smoke.ts`, `tools/generate-service-contract.mjs --check`, `packages/api-client/scripts/generate.mjs --check` (a missing committed file fails, untested) and the PNG guard in `visual-baselines.yml`. Suggested: one empty or missing-input case for each. The survey's other rows here (the visual tolerance, Schemathesis, the `verify` aggregator and the Pages board grep) were closed by owner decision as tool thresholds, an aggregator or a one-liner.
 
 ## Items
 

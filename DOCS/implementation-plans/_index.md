@@ -1,7 +1,7 @@
 ---
-version: 34
+version: 35
 created: 2026-10-14T15:28Z
-updated: 2026-12-08T14:55Z
+updated: 2026-12-08T18:11Z
 project: credit-dashboard-sut
 type: implementation-plan-index
 language: en-GB
@@ -13,7 +13,7 @@ Every implementation plan is written to a file here before implementation starts
 
 | Plan | Item | Presented | Status | Delivered |
 |---|---|---|---|---|
-| [Standalone documentation workflow v1](2026-12-08_lifecycle-pilots-workflow.md) | LIFECYCLE-PILOTS | 2026-12-08 | in-progress, approved by the project owner on 2026-12-08 for README and template documentation only. Request decision evidence from the maintainer. Project remains closed. | in-progress |
+| [Standalone documentation workflow v1](2026-12-08_lifecycle-pilots-workflow.md) | LIFECYCLE-PILOTS | 2026-12-08 | implemented within the approved documentation scope. Project remains closed. | [PR 147](https://github.com/GBrooks1970/credit-dashboard-sut/pull/147) merged 2026-12-08 at `8e1f44d`. [Main CI passed](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/48107524188). |
 | [`2026-10-05_cds-14-prism-mock.md`](2026-10-05_cds-14-prism-mock.md) | CDS-14 Prism mock serves every operation | 2026-10-05 | implemented (recorded after delivery) | #3, `ed63834` |
 | [`2026-10-06_cds-15-api-client.md`](2026-10-06_cds-15-api-client.md) | CDS-15 Generated TypeScript client | 2026-10-06 | implemented | #8, `81f16be` |
 | [`2026-10-06_cds-16-version-pins.md`](2026-10-06_cds-16-version-pins.md) | CDS-16 Resolve and record the remaining version pins | 2026-10-06 | implemented | #11, `b0fbb3f` |

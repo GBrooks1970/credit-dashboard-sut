@@ -59,9 +59,11 @@ Lightweight, non-mutating static, schema, unit, component, in-process API, and s
 
 Because this review ran unattended, the following owner decisions are recorded rather than awaited:
 
-1. **Production advisory disposition (`R-01`):** Should `credit-dashboard-sut` remain closed with the `react-router` `8.4.0` HIGH advisories (`GHSA-2rq8-3rm6-2w8f`, `GHSA-qhgm-jj2j-75wj`) recorded as a documented non-SSR exception in [README.md](README.md) / DR-051, or should a narrow maintenance plan be authorised to bump `react-router` to `8.5.4` (and refresh fixable lockfiles), especially because `azure-dotnet-platform` builds its container from a pinned commit of this repository?
+1. **Production advisory disposition (`R-01`):** Should `credit-dashboard-sut` remain closed with the `react-router` `8.4.0` HIGH advisories (`GHSA-2rq8-3rm6-2w8f`, `GHSA-qhgm-jj2j-75wj`) recorded as a documented non-SSR exception in [README.md](README.md) / DR-051, or should a narrow maintenance plan be authorised to bump `react-router` to `8.5.4` (and refresh fixable lockfiles), especially because a private downstream portfolio deployment project builds its container from a pinned commit of this repository?
 2. **Closure metadata and open PR #148 (`R-08`):** Should draft PR #148 (`Record verified delivery of the documentation workflow in #147`) be finalised/merged and accompanied by reconciling the stale metadata in [backlog.md](DOCS/backlog.md) (Version 86 vs 87; two vs four candidates), [implementation-plans/_index.md](DOCS/implementation-plans/_index.md) (`CDS-29`, `CDS-37`), and [harness-design.md](DOCS/.design/harness-design.md)?
 3. **Post-closure candidates (`R-02`):** Should `CDS-C1` to `CDS-C4` remain parked as documented post-closure exceptions, or be bundled with `R-01`, `R-03`, and `R-04` into a single bounded maintenance pass?
+
+> **Repair note (2026-12-14, owner-authorised via XPS-01 T0-A):** Redacted one hidden-project name in Question 1 so the portfolio public-export guard passes without altering review findings.
 
 ---
 

@@ -1,15 +1,18 @@
 ---
-version: 1
+version: 2
 created: 2026-12-14T17:45Z
-updated: 2026-12-14T19:56Z
+updated: 2026-12-14T20:35Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-C1, CDS-C2
-status: in-progress
+status: implemented
 approved: "2026-12-14"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-14"
+delivered-by: pull-request
+pull-request: 153
+merge-commit: 1ca9de9
 language: en-GB
 ---
 
@@ -201,4 +204,31 @@ The project owner approved version 1 in full on 2026-12-14:
 
 ## Outcome
 
-Pending.
+Delivered on 2026-12-14 as designed, with no change of scope. Both merges were made on the
+owner's instruction "Merge both once green".
+
+| Pull request | Content | Merged (UTC) | Merge commit |
+|---|---|---|---|
+| #152 | This plan, the approval and index v37 | 2026-12-14 20:34 | `67f2087` |
+| #153 | CDS-C1 and CDS-C2, the tests and the records | 2026-12-14 20:34 | `1ca9de9` |
+
+  - **Must-fail:** with the new tests and the old logic moved unchanged, 107 tests gave 101 pass
+    and 6 fail (the new empty-input cases). After the fix, 107 of 107 pass.
+  - **Probes after the fix:** an empty registry, an all-pending registry and a named pending flag
+    each exit 1 and name the cause.
+  - **Hosted CI on #153 (run 49382903801):** every job passed.
+      - The bug-flag proof printed "30 of 30 implemented flags caught for the stated reason; 0
+        pending".
+      - `check-report` printed "33 @api scenarios (60 executions) and 44 @ui (59) are those of the
+        feature files, all successful, no key or token".
+      - The harness unit tests ran 107 and passed 107.
+  - **Main CI at `1ca9de9`:** CI run 49386471860 and Visual run 49386471754 passed every job, including Deploy (GitHub Pages): the proof printed "30 of 30 implemented flags caught for the stated reason; 0 pending", and `check-report` printed the same 33 @api (60) and 44 @ui (59).
+  - **Difference from the design:** the early-stop message now counts against the implemented
+    flags to judge, not every flag in the registry. Its wording is unchanged; with 30 of 30
+    implemented, the numbers are the same.
+  - **Merge conflict:** while CI ran, #148 merged and also bumped the plan index. The conflict
+    was resolved on the plan branch (index v37), and both PRs passed CI again before merging.
+  - **Remaining:** CDS-C3 and CDS-C4 stay candidates, not authorised. The project stays closed.
+  - **Evidence:** the
+    [implementation log](../implementation-logs/2026-12-14_cds-c1-c2-empty-input-gates.md) and the
+    [walkthrough](../walkthroughs/2026-12-14_cds-c1-c2-empty-input-gates.md).

@@ -1,13 +1,15 @@
 ---
 version: 1
 created: 2026-12-14T17:45Z
-updated: 2026-12-14T17:45Z
+updated: 2026-12-14T19:56Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-C1, CDS-C2
-status: proposed
-approved: in-progress
-delivered: pending
+status: in-progress
+approved: "2026-12-14"
+approved-by: project owner
+merge-authority: owner
+delivered: in-progress
 language: en-GB
 ---
 
@@ -186,8 +188,16 @@ The board and the closure stay as they are, because the candidates sit outside t
 
 ## Owner authorisation
 
-Pending. This version is presented in full and work stops here until the owner approves it. No
-merge authority is asked for here; each merge needs its own decision.
+The project owner approved version 1 in full on 2026-12-14:
+
+> Approve as recommended
+
+  - **D1 (a):** a scoped exception for CDS-C1 and CDS-C2 only. The project stays closed.
+  - **D2 (a):** a pure `proofProblems` function in `verdict.ts`, unit-tested.
+  - **D3 (a):** named flags that are all pending fail.
+  - **D4 (a):** one implementation PR.
+  - **D5 (a):** the exception is recorded in this plan and the backlog only.
+  - **Merge authority:** not given here; each merge needs the owner's own decision.
 
 ## Outcome
 

@@ -1,5 +1,5 @@
 ---
-version: 88
+version: 89
 created: 2026-10-14T15:28Z
 project: credit-dashboard-sut
 type: backlog
@@ -10,7 +10,7 @@ language: en-GB
 
 **Project closed (2026-10-23).** Every item above is Done (48 of 48, the board agrees). The independent review of the Phase 5 additions (CDS-48), its two rounds of fixes and the confirmation pass are merged (DR-068); the final commit is the one the published site and its report are stamped with. The narrating terminal handover is v22 (FINAL), in `session-notes/` at the portfolio root. **Deferred, with reasons (nothing is open):** the stretch profile pages and the container image (not part of the exit gate, DR-067 D2; each would be a new project phase); the review items A-22, R2-B-13, R2-B-17 and R2-B-19 (recorded as deferred at the Phase 5 gate, DR-067); the process-group kill of timed-out flag-proof catchers (a hung catcher can leave its children running; found by CDS-48, not needed for the evidence); the semantic-rule misses (UI specification section 9, DR-068: they are limits of the rules, and the real pages pass); and the owner's repository settings (protect `main`, Actions may open pull requests, Dependabot alerts), which are not code.
 
-**Version:** 88 (the project is closed, 2026-10-23: terminal handover v22 FINAL). Version 88 records CDS-C1 and CDS-C2 as done on 2026-12-14 under a scoped exception ([plan](implementation-plans/2026-12-14_cds-c1-c2-empty-input-gates.md), D1); the project stays closed and the board is unchanged. Version 87 added CDS-C3 and CDS-C4. Version 86 lists two unauthorised candidates after closure; the project stays closed and the board is unchanged.
+**Version:** 89 (the project is closed, 2026-10-23: terminal handover v22 FINAL). Version 89 adds the merge of CDS-C1 and CDS-C2 (#153, `1ca9de9`). Version 88 records CDS-C1 and CDS-C2 as done on 2026-12-14 under a scoped exception ([plan](implementation-plans/2026-12-14_cds-c1-c2-empty-input-gates.md), D1); the project stays closed and the board is unchanged. Version 87 added CDS-C3 and CDS-C4. Version 86 lists two unauthorised candidates after closure; the project stays closed and the board is unchanged.
 **Last Updated:** 2026-12-14
 **Based on:** the Phase 0 pack in this folder and the first session handover (`session-notes/credit-dashboard-sut_session-notes_v1_*`)
 
@@ -106,8 +106,8 @@ Raised on 2026-12-12 by the portfolio verdict-script survey (P-15), [section 2.1
 
 | ID | Ticket | Type | Tier | Status |
 | --- | --- | --- | --- | --- |
-| `CDS-C1` | The bug-flag proof passes with an empty registry or none implemented | Tooling | MEDIUM | Done 2026-12-14 (scoped exception) |
-| `CDS-C2` | `check-report` passes when the manifest and the report are both empty | Tooling | LOW | Done 2026-12-14 (scoped exception) |
+| `CDS-C1` | The bug-flag proof passes with an empty registry or none implemented | Tooling | MEDIUM | Done 2026-12-14 (scoped exception; #153, `1ca9de9`) |
+| `CDS-C2` | `check-report` passes when the manifest and the report are both empty | Tooling | LOW | Done 2026-12-14 (scoped exception; #153, `1ca9de9`) |
 | `CDS-C3` | The run, report and UI-exit gates are untested with missing or empty input | Tooling | MEDIUM | Candidate, not authorised |
 | `CDS-C4` | Eight consistency and contract checks have no bad-input test | Tooling | LOW | Candidate, not authorised |
 

@@ -1,4 +1,4 @@
-// version: 3 | created: 2026-10-20T09:00Z | project: credit-dashboard-sut | type: test | language: en-GB
+// version: 4 | created: 2026-10-20T09:00Z | project: credit-dashboard-sut | type: test | language: en-GB
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -133,4 +133,23 @@ test('a bearer token and a service token are found in any case (CDS-48 C-06)', (
     assert.equal(secrets('authorization: bearer abcdefgh1234').length, 1);
     assert.equal(secrets('BEARER abcdefgh1234').length, 1);
     assert.equal(secrets('TOK_0123456789ABCDEF0123456789abcdef').length, 1);
+});
+
+test('a profile whose features give no scenarios is a problem, even when its report is empty too (CDS-C2)', () => {
+    const problems = reportProblems(input([], [], { api: [], ui: [] }));
+    assert.equal(problems.length, 2);
+    assert.match(problems[0], /^api: the feature files give no scenarios/);
+    assert.match(problems[1], /^ui: the feature files give no scenarios/);
+});
+
+test('one empty profile is a problem while the other is complete (CDS-C2)', () => {
+    const problems = reportProblems(input([file('a.json', plain('a'))], [], { api: [scenario('a')], ui: [] }));
+    assert.deepEqual(problems, ['ui: the feature files give no scenarios, so the report proves nothing']);
+});
+
+test('a profile that expects nothing but holds a scenario names both (CDS-C2)', () => {
+    const problems = reportProblems(input([file('a.json', plain('a'))], [file('u.json', plain('u'))], { api: [scenario('a')], ui: [] }));
+    assert.equal(problems.length, 2);
+    assert.match(problems[0], /ui: the feature files give no scenarios/);
+    assert.match(problems[1], /ui: 'u' is in the report but not in the features/);
 });

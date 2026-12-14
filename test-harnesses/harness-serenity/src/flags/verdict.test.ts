@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { exitCheckRan, judgeOff, judgeOn, matchedLine, verdictOf, visualTitlePattern, vitestExecuted, type RunResult } from './verdict.js';
+import { exitCheckRan, judgeOff, judgeOn, matchedLine, proofProblems, verdictOf, visualTitlePattern, vitestExecuted, type RunResult } from './verdict.js';
 
 // The ways the review (CDS-38) fooled the flag proof, each as a case it must now refuse (B-02, B-03, B-07, B-08).
 
@@ -138,5 +138,47 @@ describe('the title of a visual case, as a pattern for `-g` (CDS-48 C-13)', () =
     it('takes the page name literally, whatever characters it holds', () => {
         assert.equal(new RegExp(visualTitlePattern(1280, 'dark', 'account list: creditcard')).test('1280px, dark account list: creditcard'), true);
         assert.equal(new RegExp(visualTitlePattern(1280, 'dark', 'a.c')).test('1280px, dark abc'), false);
+    });
+});
+
+describe('whether a whole proof run proved anything (CDS-C1: an empty or all-pending registry ended "0 of 0 caught" and green)', () => {
+    const full = { named: false, implemented: 30, judged: 30, notCaught: [] as { flag: string; verdict: string }[] };
+
+    it('has no problem when every implemented flag was judged and caught', () => {
+        assert.deepEqual(proofProblems(full), []);
+    });
+
+    it('is a problem when the registry has no flag, or no implemented flag', () => {
+        const problems = proofProblems({ ...full, implemented: 0, judged: 0 });
+        assert.equal(problems.length, 1);
+        assert.match(problems[0], /no implemented flag/);
+        assert.match(problems[0], /nothing was proved/);
+    });
+
+    it('is a problem when every named flag is pending (plan decision D3)', () => {
+        const problems = proofProblems({ ...full, named: true, implemented: 0, judged: 0 });
+        assert.equal(problems.length, 1);
+        assert.match(problems[0], /none of the named flags is implemented/);
+    });
+
+    it('has no problem when the named flags are implemented and caught', () => {
+        assert.deepEqual(proofProblems({ ...full, named: true, implemented: 2, judged: 2 }), []);
+    });
+
+    it('is a problem when fewer flags were judged than are implemented, and says how many', () => {
+        const problems = proofProblems({ ...full, judged: 29 });
+        assert.equal(problems.length, 1);
+        assert.match(problems[0], /29 of 30 implemented flags were judged/);
+    });
+
+    it('names each flag that was not caught, with its verdict', () => {
+        const problems = proofProblems({ ...full, notCaught: [{ flag: 'balance-float', verdict: 'not-caught' }, { flag: 'tab-order', verdict: 'false-alarm' }] });
+        assert.deepEqual(problems, ['balance-float: not-caught', 'tab-order: false-alarm']);
+    });
+
+    it('names an early stop once, without also counting the flags it left unjudged', () => {
+        const problems = proofProblems({ ...full, judged: 4, stoppedBecause: 'the service did not answer' });
+        assert.equal(problems.length, 1);
+        assert.match(problems[0], /stopped early, 4 of 30 flags judged: the service did not answer/);
     });
 });

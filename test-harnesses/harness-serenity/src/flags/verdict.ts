@@ -79,3 +79,30 @@ export function matchedLine(output: string, failsWith: string): string | null {
     const line = output.split(/\r?\n/).find((l) => l.includes(failsWith));
     return line === undefined ? null : line.trim().slice(0, 300);
 }
+
+export interface ProofRun {
+    /** True when the run was given flag names, so it proves only those. */
+    named: boolean;
+    /** The implemented flags the run should judge: every one in the registry, or those among the named flags. */
+    implemented: number;
+    /** The implemented flags it judged. */
+    judged: number;
+    /** Each judged flag whose verdict is not `caught`. */
+    notCaught: { flag: string; verdict: string }[];
+    /** Why the run stopped before judging every flag, when it did. */
+    stoppedBecause?: string;
+}
+
+/**
+ * What makes a whole proof run fail, one message each; none means it passed. A run that judged no flag proved nothing, so it fails: an empty
+ * registry, one with every flag pending, or named flags that are all pending once ended "0 of 0 caught" and green (CDS-C1, plan decision D3).
+ */
+export function proofProblems(run: ProofRun): string[] {
+    if (run.implemented === 0) {
+        return [run.named ? 'none of the named flags is implemented: nothing was proved' : 'the registry has no implemented flag: nothing was proved'];
+    }
+    const problems = run.notCaught.map((r) => `${r.flag}: ${r.verdict}`);
+    if (run.stoppedBecause) problems.push(`the proof stopped early, ${run.judged} of ${run.implemented} flags judged: ${run.stoppedBecause}`);
+    else if (run.judged < run.implemented) problems.push(`${run.judged} of ${run.implemented} implemented flags were judged`);
+    return problems;
+}

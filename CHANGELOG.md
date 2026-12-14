@@ -2,6 +2,10 @@
 
 All notable changes to this project. Dates are UTC.
 
+## 2026-12-14: CDS-C1 and CDS-C2, empty input fails two gates (scoped exception)
+
+- The bug-flag proof fails when it judged no implemented flag (an empty registry, every flag pending, or every named flag pending) and when it judged fewer than it should: `proofProblems` in `src/flags/verdict.ts`. The report check fails when a profile's features give no scenarios (`reportProblems`). Harness unit tests 97 to 107; the new ones failed first. Approved by the owner as a scoped exception; the project stays closed ([plan](DOCS/implementation-plans/2026-12-14_cds-c1-c2-empty-input-gates.md)).
+
 ## 2026-10-23: the project is closed
 
 - Closed with `close-project` (DR-067 D2): 48 of 48 items Done, the backlog (v85) carries the closure note and the deferred items with their reasons, the README says the project is closed, the registry row is `resting` (portfolio-prompts #128), the terminal handover is v22 (FINAL).

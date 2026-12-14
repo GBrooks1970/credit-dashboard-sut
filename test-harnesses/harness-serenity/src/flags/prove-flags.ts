@@ -1,4 +1,4 @@
-// version: 5 | created: 2026-10-14T10:30Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 6 | created: 2026-10-14T10:30Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // The bug-flag proof (CDS-39, decision brief 13, DR-064). For every flag that fixtures/bug-flags.json marks implemented, run each
 // of its committed catchers twice: with the flag OFF it must pass, and with the flag ON it must fail, and the failure must
 // contain the text the registry records for it (`failsWith`). A flag is "caught" when at least one catcher fails for the stated
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 
 import { resetWithRetry } from './reset.js';
-import { exitCheckRan, judgeOff, judgeOn, matchedLine, verdictOf, visualTitlePattern, vitestExecuted, type Outcome, type RunResult, type Verdict } from './verdict.js';
+import { exitCheckRan, judgeOff, judgeOn, matchedLine, proofProblems, verdictOf, visualTitlePattern, vitestExecuted, type Outcome, type RunResult, type Verdict } from './verdict.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const harness = path.resolve(here, '..', '..');
@@ -177,9 +177,16 @@ for (const entry of registry.flags) {
 writeTable();
 
 const proved = rows.filter((r) => r.verdict !== 'pending');
-const bad = proved.filter((r) => r.verdict !== 'caught');
 console.log(`\nbug flags: ${proved.filter((r) => r.verdict === 'caught').length} of ${proved.length} implemented flags caught for the stated reason; ${rows.length - proved.length} pending`);
 if (leftOut.length > 0) console.log(`${leftOut.length} visual-check catcher(s) not run here, because their baselines are Linux CI images: ${leftOut.join('; ')}`);
-for (const r of bad) console.error(`  - ${r.flag}: ${r.verdict}`);
-if (stoppedBecause) console.error(`\nbug flags: the proof stopped early, ${rows.length} of ${registry.flags.length} flags judged: ${stoppedBecause}`);
-process.exitCode = bad.length > 0 || stoppedBecause ? 1 : 0;
+// The implemented flags this run should judge: every one, or those among the named flags. A run that judges none proves nothing (CDS-C1).
+const implemented = registry.flags.filter((f) => f.status === 'implemented' && (wanted.length === 0 || wanted.includes(f.flag))).length;
+const problems = proofProblems({
+    named: wanted.length > 0,
+    implemented,
+    judged: proved.length,
+    notCaught: proved.filter((r) => r.verdict !== 'caught').map((r) => ({ flag: r.flag, verdict: r.verdict })),
+    stoppedBecause,
+});
+for (const problem of problems) console.error(`  - ${problem}`);
+process.exitCode = problems.length > 0 ? 1 : 0;

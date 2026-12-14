@@ -1,4 +1,4 @@
-// version: 3 | created: 2026-10-20T09:00Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 4 | created: 2026-10-20T09:00Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // What the published Serenity report must satisfy before anyone reads it (CDS-44, P6a): every execution of the two suites is in the Serenity
 // JSON, none failed or was skipped, the scenarios are the scenarios of the feature files, by name and by rows per outline (a scenario or a file
 // that silently dropped out would otherwise still end green; CDS-48 B-07), every file parses, and no file holds the run's control key, a token, or
@@ -81,6 +81,8 @@ const nameOf = (text: string) => {
 export function reportProblems(input: ReportInput): string[] {
     const problems: string[] = [];
     for (const profile of ['api', 'ui'] as const) {
+        // A profile whose features give no scenarios proves nothing, even when its report is empty too: two empty lists agree (CDS-C2).
+        if (input.expected[profile].length === 0) problems.push(`${profile}: the feature files give no scenarios, so the report proves nothing`);
         // What the report holds, by scenario name: the executions of each file of that name.
         const recorded = new Map<string, number[]>();
         for (const file of input[profile]) {

@@ -40,7 +40,7 @@ when a profile expects no scenarios. The harness unit tests go from 97 to 107. T
 
 ## 3. Records
 
-- Plan v1, approved, in `DOCS/implementation-plans/` (index v36).
+- Plan v1, approved, in `DOCS/implementation-plans/` (index v37).
 - Backlog v88.
 - CHANGELOG.
 - Implementation log `DOCS/implementation-logs/2026-12-14_cds-c1-c2-empty-input-gates.md`.

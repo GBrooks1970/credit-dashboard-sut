@@ -1,7 +1,7 @@
 ---
-version: 38
+version: 39
 created: 2026-10-14T15:28Z
-updated: 2026-12-14T20:35Z
+updated: 2026-12-16T19:20Z
 project: credit-dashboard-sut
 type: implementation-plan-index
 language: en-GB
@@ -13,6 +13,7 @@ Every implementation plan is written to a file here before implementation starts
 
 | Plan | Item | Presented | Status | Delivered |
 |---|---|---|---|---|
+| [CDS-MAINT-01 narrow post-closure maintenance v1](2026-12-15_cds-maint-01-narrow-maintenance.md) | CDS-MAINT-01 (`R-01`, `D6`, `CDS-C3`, `CDS-C4`, `R-03`, `R-04`, `R-08`) | 2026-12-15 | approved by Gary Brooks on 2026-12-16 (v1, D1 to D4 as recommended under XPS-01) | pending |
 | [CDS-C1 and CDS-C2 empty-input gates v1](2026-12-14_cds-c1-c2-empty-input-gates.md) | CDS-C1, CDS-C2 | 2026-12-14 | implemented, approved by the project owner on 2026-12-14 (D1 to D5 as recommended) as a scoped exception. Project remains closed. | #152, `67f2087`; #153, `1ca9de9` |
 | [Standalone documentation workflow v1](2026-12-08_lifecycle-pilots-workflow.md) | LIFECYCLE-PILOTS | 2026-12-08 | implemented within the approved documentation scope. Project remains closed. | [PR 147](https://github.com/GBrooks1970/credit-dashboard-sut/pull/147) merged 2026-12-08 at `8e1f44d`. [Main CI passed](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/48107524188). |
 | [`2026-10-05_cds-14-prism-mock.md`](2026-10-05_cds-14-prism-mock.md) | CDS-14 Prism mock serves every operation | 2026-10-05 | implemented (recorded after delivery) | #3, `ed63834` |

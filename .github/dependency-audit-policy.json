@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "prodBlockAtOrAbove": "low",
+  "devBlockAtOrAbove": "high",
+  "nodeTargets": [
+    ".",
+    "fixtures",
+    "packages/api-client",
+    "demo-apps/demoapp001-react-ui",
+    "test-harnesses/harness-serenity"
+  ],
+  "dotnetTargets": [
+    "demo-apps/demoapp001-dotnet-api/CreditDashboard.sln"
+  ],
+  "devExceptions": [
+    {
+      "target": ".",
+      "package": "@faker-js/faker",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only dependency of pinned @stoplight/prism-cli@5.16.0; upgrading requires breaking downgrade to 5.6.0.",
+      "advisories": [
+        "https://github.com/advisories/GHSA-qxc2-j82w-r537"
+      ]
+    },
+    {
+      "target": ".",
+      "package": "lodash",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only dependency of pinned @stoplight/prism-cli@5.16.0; upgrading requires breaking downgrade to 5.6.0.",
+      "advisories": [
+        "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+        "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      ]
+    },
+    {
+      "target": ".",
+      "package": "postman-collection",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only wrapper in pinned @stoplight/prism-cli@5.16.0 tree propagating exempted DR-051 advisories.",
+      "advisories": []
+    },
+    {
+      "target": ".",
+      "package": "@stoplight/http-spec",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only wrapper in pinned @stoplight/prism-cli@5.16.0 tree propagating exempted DR-051 advisories.",
+      "advisories": []
+    },
+    {
+      "target": ".",
+      "package": "@stoplight/prism-http",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only wrapper in pinned @stoplight/prism-cli@5.16.0 tree propagating exempted DR-051 advisories.",
+      "advisories": []
+    },
+    {
+      "target": ".",
+      "package": "@stoplight/prism-http-server",
+      "decision": "DR-051",
+      "reason": "Transitive dev-only wrapper in pinned @stoplight/prism-cli@5.16.0 tree propagating exempted DR-051 advisories.",
+      "advisories": []
+    },
+    {
+      "target": ".",
+      "package": "@stoplight/prism-cli",
+      "decision": "DR-051",
+      "reason": "Pinned dev-only mock server (@stoplight/prism-cli@5.16.0); bounded and accepted under DR-051.",
+      "advisories": []
+    }
+  ]
+}

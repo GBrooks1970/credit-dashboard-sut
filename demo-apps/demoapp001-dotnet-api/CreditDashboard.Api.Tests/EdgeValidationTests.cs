@@ -128,4 +128,23 @@ public class EdgeValidationTests
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
         Assert.That(string.Join(",", response.Content.Headers.Allow), Is.EqualTo("PATCH"));
     }
+
+    [TestCase("NaN")]
+    [TestCase("Infinity")]
+    [TestCase("-Infinity")]
+    public void AsJson_rejects_non_finite_number_literals(string raw)
+    {
+        Assert.That(ContractModel.AsJson(raw, "number"), Is.Null, raw);
+    }
+
+    [TestCase("+1", 1d)]
+    [TestCase(".5", 0.5d)]
+    [TestCase("29.9", 29.9d)]
+    public void AsJson_normalises_finite_number_literals(string raw, double expected)
+    {
+        var element = ContractModel.AsJson(raw, "number");
+        Assert.That(element, Is.Not.Null, raw);
+        Assert.That(element!.Value.ValueKind, Is.EqualTo(JsonValueKind.Number));
+        Assert.That(element.Value.GetDouble(), Is.EqualTo(expected).Within(1e-9));
+    }
 }

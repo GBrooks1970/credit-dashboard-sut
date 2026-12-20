@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-15T20:14Z
-updated: 2026-12-16T19:20Z
+updated: 2026-12-20T20:35Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-MAINT-01
-status: approved
+status: in-progress
 approved: "2026-12-16"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 

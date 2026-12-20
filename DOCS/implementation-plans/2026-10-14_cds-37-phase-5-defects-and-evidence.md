@@ -1,12 +1,13 @@
 ---
-version: 2
+version: 3
 created: 2026-10-14T08:30Z
+updated: 2026-12-20T20:35Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-37
-status: approved
+status: implemented
 approved: "2026-10-14, Gary Brooks, 'confirmed, list link to and approve plan, merge #72 once CI green then start P1' (decisions D1 to D6 of brief 13 answered and confirmed 2026-10-14); merge authority: per pull request, on request"
-delivered: not yet
+delivered: "2026-10-20"
 language: en-GB
 ---
 
@@ -103,4 +104,4 @@ Decision brief 13 holds the options, the arguments against and the read-back.
 
 ## Outcome
 
-[Appended after delivery.]
+Delivered in full across slices P1 to P7 (`CDS-39` to `CDS-45`, plus `CDS-38`, `CDS-46`, `CDS-47`, and `CDS-48`; pull requests `#73` to `#127`) and closed at the Phase 5 exit gate on 2026-10-20 (`DR-067`; followed by independent review and round-2 fixes in `DR-068` on 2026-10-23). Metadata and Outcome reconciled under `CDS-MAINT-01` (`R-08`) without altering the approved design above.

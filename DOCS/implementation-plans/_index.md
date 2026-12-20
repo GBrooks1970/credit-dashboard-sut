@@ -1,7 +1,7 @@
 ---
-version: 39
+version: 40
 created: 2026-10-14T15:28Z
-updated: 2026-12-16T19:20Z
+updated: 2026-12-20T20:35Z
 project: credit-dashboard-sut
 type: implementation-plan-index
 language: en-GB
@@ -13,7 +13,7 @@ Every implementation plan is written to a file here before implementation starts
 
 | Plan | Item | Presented | Status | Delivered |
 |---|---|---|---|---|
-| [CDS-MAINT-01 narrow post-closure maintenance v1](2026-12-15_cds-maint-01-narrow-maintenance.md) | CDS-MAINT-01 (`R-01`, `D6`, `CDS-C3`, `CDS-C4`, `R-03`, `R-04`, `R-08`) | 2026-12-15 | approved by Gary Brooks on 2026-12-16 (v1, D1 to D4 as recommended under XPS-01) | pending |
+| [CDS-MAINT-01 narrow post-closure maintenance v1](2026-12-15_cds-maint-01-narrow-maintenance.md) | CDS-MAINT-01 (`R-01`, `D6`, `CDS-C3`, `CDS-C4`, `R-03`, `R-04`, `R-08`) | 2026-12-15 | in-progress (approved by Gary Brooks on 2026-12-16, v1, D1 to D4 as recommended under XPS-01) | in-progress (PR open, awaiting owner merge) |
 | [CDS-C1 and CDS-C2 empty-input gates v1](2026-12-14_cds-c1-c2-empty-input-gates.md) | CDS-C1, CDS-C2 | 2026-12-14 | implemented, approved by the project owner on 2026-12-14 (D1 to D5 as recommended) as a scoped exception. Project remains closed. | #152, `67f2087`; #153, `1ca9de9` |
 | [Standalone documentation workflow v1](2026-12-08_lifecycle-pilots-workflow.md) | LIFECYCLE-PILOTS | 2026-12-08 | implemented within the approved documentation scope. Project remains closed. | [PR 147](https://github.com/GBrooks1970/credit-dashboard-sut/pull/147) merged 2026-12-08 at `8e1f44d`. [Main CI passed](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/48107524188). |
 | [`2026-10-05_cds-14-prism-mock.md`](2026-10-05_cds-14-prism-mock.md) | CDS-14 Prism mock serves every operation | 2026-10-05 | implemented (recorded after delivery) | #3, `ed63834` |
@@ -33,8 +33,8 @@ Every implementation plan is written to a file here before implementation starts
 | [`2026-10-10_cds-28-detailupdate-per-field.md`](2026-10-10_cds-28-detailupdate-per-field.md) | CDS-28 Contract v16, DetailUpdate per field | 2026-10-10 | implemented | #54, `fa00b2f`; #56, `222af98` |
 | [`2026-10-11_cds-30-publish-kanban-board.md`](2026-10-11_cds-30-publish-kanban-board.md) | CDS-30 Publish the Kanban board on Pages | 2026-10-11 | implemented | #59, `6079496` |
 | [`2026-10-12_cds-24-review-notes.md`](2026-10-12_cds-24-review-notes.md) | CDS-24 The remaining CDS-18 review Notes | 2026-10-12 | implemented | #61, `fdfc682` |
-| [`2026-10-12_cds-29-phase-4-ui.md`](2026-10-12_cds-29-phase-4-ui.md) | CDS-29 Phase 4 plan, the React UI | 2026-10-12 | approved | U1 (CDS-31) in review |
-| [`2026-10-14_cds-37-phase-5-defects-and-evidence.md`](2026-10-14_cds-37-phase-5-defects-and-evidence.md) | CDS-37 Phase 5 plan, defects and evidence | 2026-10-14 | approved | P1 (CDS-39) next |
+| [`2026-10-12_cds-29-phase-4-ui.md`](2026-10-12_cds-29-phase-4-ui.md) | CDS-29 Phase 4 plan, the React UI | 2026-10-12 | implemented | 2026-10-13 (CDS-31 to CDS-36, #64 to #69) |
+| [`2026-10-14_cds-37-phase-5-defects-and-evidence.md`](2026-10-14_cds-37-phase-5-defects-and-evidence.md) | CDS-37 Phase 5 plan, defects and evidence | 2026-10-14 | implemented | 2026-10-20 (CDS-39 to CDS-45, #73 to #127, DR-067) |
 | [`2026-10-14_cds-38-independent-review.md`](2026-10-14_cds-38-independent-review.md) | CDS-38 Independent review of the Phase 3 service, the harness and the Phase 4 UI | 2026-10-14 | delivered 2026-10-18 | outcome appended |
 | [`2026-10-15_cds-38-fixes.md`](2026-10-15_cds-38-fixes.md) | CDS-38 Fixes for the signed-off review findings | 2026-10-15 | delivered 2026-10-18 | outcome appended |
 | [`2026-10-16_cds-38-confirmation-pass.md`](2026-10-16_cds-38-confirmation-pass.md) | CDS-38 F11 The confirmation pass | 2026-10-16 | delivered 2026-10-17 | outcome appended |

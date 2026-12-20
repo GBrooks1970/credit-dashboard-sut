@@ -1,15 +1,28 @@
-# version: 1 | created: 2026-12-20T20:00Z | project: credit-dashboard-sut | type: test | language: en-GB
-"""Unit and negative-control tests for Python tooling (CDS-MAINT-01 R-04)."""
+# version: 2 | created: 2026-12-20T20:00Z | project: credit-dashboard-sut | type: test | language: en-GB
+"""Unit and negative-control tests for Python tooling (CDS-MAINT-01 R-04 and CDS-C4)."""
+import importlib.util
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = TOOLS_DIR.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import schemathesis_hooks as hooks
+
+
+def _load_check_gherkin():
+    spec = importlib.util.spec_from_file_location('check_gherkin', TOOLS_DIR / 'check-gherkin.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+check_gherkin = _load_check_gherkin()
 
 
 def _case(path='/me/profile/preferred-name', method='PATCH'):
@@ -85,6 +98,46 @@ class PreferredNameConformanceTests(unittest.TestCase):
             _response(405, 'application/problem+json', {'type': '/problems/method-not-allowed', 'title': 'Method not allowed', 'status': 405}),
             trace_case,
         )
+
+
+class CheckGherkinTests(unittest.TestCase):
+    def test_real_features_shared_passes(self):
+        summary, failures = check_gherkin.check_features(REPO_ROOT / 'features-shared', REPO_ROOT)
+        self.assertEqual(failures, [])
+        self.assertEqual(summary['br_count'], 15)
+        self.assertGreater(summary['files'], 0)
+
+    def test_empty_directory_fails_with_zero_files_and_15_missing_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, failures = check_gherkin.check_features(Path(tmp))
+            self.assertEqual(summary['files'], 0)
+            self.assertEqual(len(summary['missing_br']), 15)
+            joined = '\n'.join(failures)
+            self.assertIn('no feature files found', joined)
+            self.assertIn('@BR-01', joined)
+            self.assertIn('@BR-15', joined)
+
+    def test_missing_br15_tag_fails_and_names_br15(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tags = ' '.join(f'@BR-{n:02d}' for n in range(1, 15))
+            (Path(tmp) / 'sample.feature').write_text(
+                f'{tags}\nFeature: Sample\n  Scenario: Covered\n    Given something\n',
+                encoding='utf-8',
+            )
+            summary, failures = check_gherkin.check_features(Path(tmp))
+            self.assertEqual(summary['missing_br'], ['@BR-15'])
+            self.assertEqual(len(failures), 1)
+            self.assertIn('@BR-15', failures[0])
+
+    def test_malformed_gherkin_syntax_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tags = ' '.join(f'@BR-{n:02d}' for n in range(1, 16))
+            (Path(tmp) / 'broken.feature').write_text(
+                f'{tags}\nNotAKeyword: broken syntax here\n  Scenario: Never parsed\n',
+                encoding='utf-8',
+            )
+            _, failures = check_gherkin.check_features(Path(tmp))
+            self.assertTrue(any('broken.feature' in f for f in failures), failures)
 
 
 if __name__ == '__main__':

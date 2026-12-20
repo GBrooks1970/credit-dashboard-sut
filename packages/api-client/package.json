@@ -10,7 +10,7 @@
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "check": "node scripts/generate.mjs --check && tsc -p tsconfig.json"
+    "check": "node scripts/generate.mjs --check && node --test scripts/generate.test.mjs && tsc -p tsconfig.json"
   },
   "dependencies": {
     "openapi-fetch": "0.17.0"

@@ -1,4 +1,4 @@
-// version: 1 | created: 2026-10-07T14:39Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 2 | created: 2026-10-07T14:39Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // Generates the service's contract artefacts from DOCS/.architecture/openapi.yaml (CDS-19, DR-050):
 //   Contract/contract.json  the contract as JSON, embedded in the service for edge validation
 //   Contract/Contract.g.cs  C# data types, by NSwag 14.7.1 (pinned in the service's .config/dotnet-tools.json)
@@ -10,6 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { findDriftedFiles, normaliseLineEndings } from './lib/contract-drift.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const contractYaml = path.join(root, 'DOCS', '.architecture', 'openapi.yaml');
@@ -32,20 +33,18 @@ function generate(outDir) {
     '/Namespace:CreditDashboard.Api.Contract', `/output:${path.join(outDir, 'Contract.g.cs')}`]);
 }
 
-const normalise = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const files = ['contract.json', 'Contract.g.cs'];
 
 if (check) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cds-contract-'));
   try {
     generate(tmp);
-    const stale = files.filter((f) => !fs.existsSync(path.join(contractDir, f))
-      || normalise(path.join(contractDir, f)) !== normalise(path.join(tmp, f)));
+    const stale = findDriftedFiles(contractDir, tmp, files);
     if (stale.length) {
       console.log(`service contract drift: ${stale.join(', ')} not current; run \`node tools/generate-service-contract.mjs\``);
       process.exitCode = 1;
     } else {
-      console.log(`service contract drift: contract.json and Contract.g.cs are current (${normalise(path.join(contractDir, 'Contract.g.cs')).split('\n').length} lines of C#)`);
+      console.log(`service contract drift: contract.json and Contract.g.cs are current (${normaliseLineEndings(fs.readFileSync(path.join(contractDir, 'Contract.g.cs'), 'utf8')).split('\n').length} lines of C#)`);
     }
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

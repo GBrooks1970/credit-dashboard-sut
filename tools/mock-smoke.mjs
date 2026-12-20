@@ -1,4 +1,4 @@
-// version: 2 | created: 2026-10-06T16:41Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 3 | created: 2026-10-06T16:41Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // Mock smoke run (CDS-14; API specification section 11, 'Mock parity').
 // Starts the Prism mock from the contract with --errors, calls every operation with values taken from the
 // contract, and requires: the operation's documented 2xx status, no contract violation reported by Prism, and a
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { evaluateMockOperationResponse, evaluateUnauthenticatedMeResponse } from './lib/mock-smoke-check.mjs';
 import { startPrism } from './lib/prism.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -95,21 +96,18 @@ try {
     if (op.body !== undefined) headers['Content-Type'] = 'application/json';
     const res = await fetch(base + op.url, { method: op.method, headers, body: op.body === undefined ? undefined : JSON.stringify(op.body) });
     const text = await res.text();
-    const problems = [];
-    if (res.status !== op.expected) problems.push(`status ${res.status}, expected ${op.expected}: ${text.slice(0, 200)}`);
-    const violations = res.headers.get('sl-violations');
-    if (violations) problems.push(`contract violations: ${violations.slice(0, 300)}`);
-    if (op.schemaPointer && res.status === op.expected) {
-      const validate = ajv.getSchema(op.schemaPointer);
-      if (!validate) problems.push(`no schema at ${op.schemaPointer}`);
-      else if (!validate(JSON.parse(text))) problems.push(`body invalid: ${ajv.errorsText(validate.errors)}`);
-    }
+    const problems = evaluateMockOperationResponse(op, {
+      status: res.status,
+      text,
+      slViolations: res.headers.get('sl-violations'),
+    }, ajv);
     if (problems.length) failures.push(`${where}: ${problems.join('; ')}`);
     else passed++;
   }
   // Negative: a protected operation without a token is refused.
   const anon = await fetch(`${base}/me`);
-  if (anon.status !== 401) failures.push(`GET /me without a token: status ${anon.status}, expected 401`);
+  const anonProblem = evaluateUnauthenticatedMeResponse(anon.status);
+  if (anonProblem) failures.push(anonProblem);
 } catch (err) {
   failures.push(String(err.message || err));
 } finally {

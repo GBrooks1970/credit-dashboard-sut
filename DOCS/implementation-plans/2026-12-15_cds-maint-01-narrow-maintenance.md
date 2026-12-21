@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-15T20:14Z
-updated: 2026-12-20T20:35Z
+updated: 2026-12-21T16:33Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-MAINT-01
-status: in-progress
+status: implemented
 approved: "2026-12-16"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-21"
+delivered-by: Antigravity under Gary Brooks authority
+pull-request: https://github.com/GBrooks1970/credit-dashboard-sut/pull/156
+merge-commit: 3f4b9749dbb267ae703c0ad3aa01439f24835e7f
 language: en-GB
 ---
 
@@ -252,4 +255,10 @@ The project owner (`Gary Brooks`) explicitly approved `CDS-MAINT-01` version `1`
 
 ## Outcome
 
-Pending delivery.
+Delivered and verified on 2026-12-21; the project returns to closed:
+
+  - **Merged PR:** [PR #156](https://github.com/GBrooks1970/credit-dashboard-sut/pull/156) merged to `main` by owner Gary Brooks at `3f4b9749dbb267ae703c0ad3aa01439f24835e7f` (`3f4b974`).
+  - **Exact-merge `main` CI, Visual and Pages:** `CI` run [`50840782380`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/50840782380) passed all six jobs (including `Bug-flag proof` `30/30` and `Deploy (GitHub Pages)`); `Visual` run [`50840782485`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/50840782485) passed (`32/32` Linux screenshots).
+  - **Live GitHub Pages verification:** `https://gbrooks1970.github.io/credit-dashboard-sut/` returned HTTP `200` (Kanban board unchanged at `48/48 Done`), and `/report/` returned HTTP `200` (published Serenity BDD report).
+  - **Security & controls summary:** `react-router` upgraded `8.4.0 -> 8.5.4`, `vite` upgraded `8.3.4 -> 8.3.7` (`GHSA-p4f5-76q4-ffq7`), fixable Node lockfiles refreshed (`0` production vulnerabilities, `0` `.NET` vulnerabilities, strict `DR-051` Prism 5.16.0 allowlist enforced by weekly `.github/workflows/dependency-audit.yml`), `CDS-C3`/`CDS-C4` negative controls wired into `npm run verify`, `R-03` override dates & finite-number checks and `R-04` Schemathesis `$ref`/`problem+json` guards delivered, and `R-08` documentation reconciled.
+  - **Delivery records:** [`DOCS/implementation-logs/2026-12-16_cds-maint-01-narrow-maintenance.md`](../implementation-logs/2026-12-16_cds-maint-01-narrow-maintenance.md), [`DOCS/walkthroughs/2026-12-16_cds-maint-01-narrow-maintenance.md`](../walkthroughs/2026-12-16_cds-maint-01-narrow-maintenance.md), and paired portfolio handover `v23` in `test-automation-portfolio/session-notes/` (which also logs candidate commit `3f4b974` for any private downstream consumer).

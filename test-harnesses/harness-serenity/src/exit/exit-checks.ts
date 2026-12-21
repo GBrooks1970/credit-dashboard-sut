@@ -1,4 +1,4 @@
-// version: 6 | created: 2026-10-16T16:30Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 7 | created: 2026-10-16T16:30Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // The Phase 4 exit checks (CDS-36; widened in CDS-38 F10): an axe-core scan of every page of the UI and of every state that shows
 // something new (an open dialog, a section error with its Retry, an empty list, a form error), in the light and in the dark theme,
 // with the bug flags off (the flag proof switches one on through HARNESS_BUGS, CDS-41), which must return zero violations (UI specification 4.5 and 9); and the three layouts (375, 768 and
@@ -8,6 +8,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, type Browser, type Page } from 'playwright';
 
+import { EXPECTED_EXIT_COUNTS, exitCountProblems, selectExitTargets } from './guards.js';
 import { SEMANTIC_RULES } from './semantic-rules.js';
 import { allTargets, arrange, control, newSession, ui, uiContext } from './targets.js';
 
@@ -17,14 +18,15 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // while fixing it, and for the flag proof, which runs one target with a flag on (CDS-41). The standing run is whole. A filtered run
 // leaves out the sign-in page and the expected-size assertion, which belong to the whole run.
 const only = process.env.CDS_EXIT_ONLY;
-const targets = only ? (allTargets.some((t) => t.name === only) ? allTargets.filter((t) => t.name === only) : allTargets.filter((t) => t.name.includes(only))) : allTargets;
+const selection = selectExitTargets(allTargets, only);
 // The bug flags the run switches on (HARNESS_BUGS, comma separated): none in the standing run.
 const bugs = (process.env.HARNESS_BUGS ?? '').split(',').map((f) => f.trim()).filter(Boolean);
-// A filter that matches nothing would end '0 problem(s)' with exit 0 (CDS-38 R2-C-15): it is an error.
-if (targets.length === 0) {
-    console.error(`exit checks: CDS_EXIT_ONLY='${only}' matches no target; the names are: ${allTargets.map((t) => t.name).join('; ')}`);
+// A filter that matches nothing would end '0 problem(s)' with exit 0 (CDS-38 R2-C-15, CDS-C3): it is an error.
+if (selection.error) {
+    console.error(selection.error);
     process.exit(1);
 }
+const targets = selection.targets;
 
 // This runs in the browser. The harness's TypeScript has no DOM types, so it is source text, not a function.
 const LAYOUT_FACTS = `(() => {
@@ -168,12 +170,9 @@ try {
 }
 
 console.log(`\nexit checks: ${scans} axe scans and ${layoutChecks} layout checks; ${failures.length} problem(s)`);
-// The whole run has a known size (CDS-38 R2-C-15): a target or a width that silently dropped out would otherwise still end at '0 problem(s)'.
+// The whole run has a known size (CDS-38 R2-C-15, CDS-C3): a target or a width that silently dropped out would otherwise still end at '0 problem(s)'.
 // Adding a page or a state to the targets changes these numbers; change them with it, in the same pull request.
-const EXPECTED = { scans: 128, layoutChecks: 294 };
-if (!only && (scans !== EXPECTED.scans || layoutChecks !== EXPECTED.layoutChecks)) {
-    failures.push(`expected ${EXPECTED.scans} axe scans and ${EXPECTED.layoutChecks} layout checks, ran ${scans} and ${layoutChecks}`);
-}
+failures.push(...exitCountProblems({ only, scans, layoutChecks, expected: EXPECTED_EXIT_COUNTS }));
 if (failures.length > 0) {
     for (const failure of failures) console.error(`  - ${failure}`);
     process.exitCode = 1;

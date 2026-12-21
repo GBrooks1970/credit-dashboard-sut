@@ -17,3 +17,6 @@ __pycache__/
 # Schemathesis caches (CDS-23)
 .schemathesis/
 .hypothesis/
+
+# Local dependency-audit output (CDS-MAINT-01 D6)
+.results/

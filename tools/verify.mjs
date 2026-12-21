@@ -1,4 +1,4 @@
-// version: 6 | created: 2026-10-10T11:20Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 7 | created: 2026-10-10T11:20Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // One command for every check that keeps the repository green (CDS-15; README 'Checks'). Installs the three
 // sub-packages, runs each check in turn whatever the previous result, prints one result line per check and exits
 // non-zero if any failed. Needs Python with the pins in tools/requirements.txt (gherkin-official for the Gherkin check, Schemathesis for the property-based run; PYTHON overrides 'python')
@@ -25,6 +25,7 @@ const steps = [
   { name: 'service build and tests', cwd: 'demo-apps/demoapp001-dotnet-api', cmd: 'dotnet test CreditDashboard.sln -c Release --nologo' },
   { name: 'Schemathesis (property-based, against the live service)', cwd: '.', cmd: 'node tools/schemathesis-run.mjs' },
   { name: 'Harness (Serenity/JS, @api scenarios against the live service)', cwd: 'test-harnesses/harness-serenity', cmd: 'npm run test:api' },
+  { name: 'tool negative tests', cwd: '.', cmd: `node --test tools/check-dependency-audit.test.mjs tools/tools-negative.test.mjs && ${python} -m unittest discover -s tools -p test_*.py` },
   { name: 'Kanban board current (drift check)', cwd: '.', cmd: 'npm run --silent check:kanban' },
 ];
 

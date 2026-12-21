@@ -203,7 +203,7 @@ public sealed class ContractModel
         string? json = valueType switch
         {
             "integer" => System.Numerics.BigInteger.TryParse(raw, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var i) ? i.ToString(System.Globalization.CultureInfo.InvariantCulture) : null, // any size: the schema, not int64, bounds it
-            "number" => double.TryParse(raw, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d) ? raw : null,
+            "number" => double.TryParse(raw, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d) && double.IsFinite(d) ? JsonSerializer.Serialize(d) : null,
             "boolean" => raw is "true" or "false" ? raw : null,
             _ => JsonSerializer.Serialize(raw),
         };

@@ -1,0 +1,81 @@
+# Weekly dependency audit across all five Node lockfiles and the .NET solution (CDS-MAINT-01 / XPS-01 D6).
+# Read-only permissions; never deploys Pages or modifies repository contents. Uses --package-lock-only for Node
+# audits so no npm ci or package install scripts run (DR-059).
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/dependency-audit.yml
+      - .github/dependency-audit-policy.json
+      - tools/check-dependency-audit.mjs
+      - tools/check-dependency-audit.test.mjs
+      - package-lock.json
+      - fixtures/package-lock.json
+      - packages/api-client/package-lock.json
+      - demo-apps/demoapp001-react-ui/package-lock.json
+      - test-harnesses/harness-serenity/package-lock.json
+      - demo-apps/demoapp001-dotnet-api/**/packages.lock.json
+      - demo-apps/demoapp001-dotnet-api/**/*.csproj
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Dependency audit (5 Node lockfiles + .NET NuGet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: demo-apps/demoapp001-dotnet-api/global.json
+          cache: true
+          cache-dependency-path: demo-apps/demoapp001-dotnet-api/*/packages.lock.json
+
+      - name: Restore .NET packages (locked)
+        run: dotnet restore demo-apps/demoapp001-dotnet-api/CreditDashboard.sln --locked-mode
+
+      - name: Run dependency-audit evaluator unit tests
+        run: node --test tools/check-dependency-audit.test.mjs
+
+      - name: Run dependency audit across all targets
+        env:
+          SCARF_ANALYTICS: "false"
+        run: node tools/check-dependency-audit.mjs --out .results/audit
+
+      - name: Append audit summary to job summary
+        if: always()
+        run: |
+          if [ -f .results/audit/audit-summary.md ]; then
+            cat .results/audit/audit-summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Dependency audit wrote no summary.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: dependency-audit
+          path: .results/audit/
+          retention-days: 7
+          if-no-files-found: error

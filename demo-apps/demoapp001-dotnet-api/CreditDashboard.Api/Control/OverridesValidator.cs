@@ -27,11 +27,25 @@ public static class OverridesValidator
                 if (ids.Distinct().Count() != ids.Count) problems.Add($"{bureau["id"]!.GetValue<string>()} {list} IDs are not unique (BR-15).");
             }
 
+            foreach (var list in new[] { "changes", "searches" })
+            {
+                foreach (var entry in bureau[list]!.AsArray().Select(e => e!.AsObject()))
+                {
+                    if (!IsIsoDate(entry["date"]))
+                        problems.Add($"{entry["id"]!.GetValue<string>()} date is not a date (yyyy-MM-dd).");
+                }
+            }
+
             foreach (var account in bureau["accounts"]!.AsArray().Select(a => a!.AsObject()))
                 CheckAccount(personaName, account, asAtYear, asAtMonth, fixtures, problems);
         }
         return problems;
     }
+
+    private static bool IsIsoDate(JsonNode? node) =>
+        node is JsonValue v
+        && v.TryGetValue<string>(out var text)
+        && DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 
     private static void CheckAccount(string personaName, JsonObject a, int asAtYear, string asAtMonth, FixtureSet fixtures, List<string> problems)
     {
@@ -40,7 +54,7 @@ public static class OverridesValidator
         // The contract says these are dates (`format: date`), and the edge does not assert formats: a value such as "x" would bind and
         // then fault a later read (CDS-38 R2-A-03, decision D3). Checked here, once, before anything reads them.
         var badDates = new[] { "openedDate", "closedDate", "lastUpdated" }
-            .Where(name => a[name] is JsonValue v && v.TryGetValue<string>(out var text) && !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+            .Where(name => a[name] is not null && !IsIsoDate(a[name]))
             .ToList();
         foreach (var name in badDates) problems.Add($"{id} {name} is not a date (yyyy-MM-dd).");
         if (badDates.Count > 0) return;

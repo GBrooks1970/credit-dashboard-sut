@@ -1,18 +1,19 @@
 ---
-version: 22
+version: 23
 created: 2026-10-09T11:20Z
+updated: 2026-12-20T20:35Z
 project: credit-dashboard-sut
 type: design
 item: CDS-22
+status: accepted
 language: en-GB
-status: draft
 ---
 
 # Harness design: the Serenity/JS API harness
 
 **What this is.** How the harness in `test-harnesses/harness-serenity/` runs the `@api` scenarios against the service: layout, abilities, the order of arrange, act and assert, response validation, the service lifecycle, the clock-and-token rule, and where each step pattern of `DOCS/step-glossary.md` lands. It follows the approved plan (`DOCS/implementation-plans/2026-10-08_cds-22-serenity-harness.md`, decisions D1 to D5) and DR-006, DR-008 and DR-042. It is written before the code; the slices H1 to H4 build to it, and a difference found while building is fixed here first.
 
-**Scope.** The 12 `@api` feature files: ten in `features-shared/api/` and two `@security @api` in `features-shared/security/`, 32 scenarios and outlines in all (59 executions). The `ui` profile (section 20) runs the eleven UI files and `security/open-redirect` (`@security @ui`): 44 scenarios and outlines, 59 executions. The step patterns of the glossary are the whole vocabulary of each profile.
+**Scope.** The 12 `@api` feature files: ten in `features-shared/api/` and two `@security @api` in `features-shared/security/`, 33 scenarios and outlines in all (60 executions). The `ui` profile (section 20) runs the eleven UI files and `security/open-redirect` (`@security @ui`): 44 scenarios and outlines, 59 executions. The step patterns of the glossary are the whole vocabulary of each profile.
 
 ---
 
@@ -41,11 +42,11 @@ Features are read from `features-shared/` through the profile's `paths` (the sam
 
 ## 2. Pins (D5)
 
-Serenity/JS 3.48.1, Cucumber 13.3.0, tsx 4.23.15, Ajv with the 2020-12 build, and a YAML reader for the contract. TypeScript is chosen in H1 by what Serenity/JS supports, and the chosen versions and the checks that justified them are recorded in the H1 log. Nothing is added beyond these without a note here.
+Serenity/JS 3.49.0, Cucumber 13.3.0, tsx 4.23.15, Ajv with the 2020-12 build, and a YAML reader for the contract. TypeScript is chosen in H1 by what Serenity/JS supports, and the chosen versions and the checks that justified them are recorded in the H1 log. Nothing is added beyond these without a note here.
 
 ## 3. Abilities
 
-Two abilities; there is no third. Every API call is made through the first, every `/__test/*` call through the second.
+Two API abilities (`CallAnApi` and `ControlTheTestEnvironment`), joined in Phase 4 (section 20) by `BrowseTheWebWithPlaywright` for the `ui` profile. Every API call is made through the first, every `/__test/*` call through the second. Step definitions invoke Screenplay Actors and these Abilities directly rather than introducing separate `Task`, `Question`, or UI `Target` abstraction layers (`R-06` left unchanged under narrow maintenance plan `CDS-MAINT-01`).
 
 ### 3.1 `CallAnApi` (D2)
 

@@ -1,4 +1,4 @@
-// version: 2 | created: 2026-10-22T16:30Z | project: credit-dashboard-sut | type: test | language: en-GB
+// version: 3 | created: 2026-10-22T16:30Z | project: credit-dashboard-sut | type: test | language: en-GB
 // The semantic rules on hand-made pages (CDS-48, review findings A-05 and A-06): each page is one a reviewer used to show a rule missing a
 // defect its flag models, or flagging something fine. They run in a real browser, so this file runs where one is installed (the `ui` CI
 // job and a developer's machine: `npm run test:rules`), not in `verify`.
@@ -102,4 +102,60 @@ test('a chart table with an empty cell or a cell with no figure is a problem (A-
         assert.equal(problems.length, 1, `cell '${cell}'`);
         assert.match(problems[0], /chart-table-has-values/);
     }
+});
+
+test('a bar missing adjacent percentage text or disagreeing with aria-valuenow is a problem (CDS-C4)', async () => {
+    const missingPct = await problemsOn(bar({ text: 'Credit cards used', now: 6, width: 6 }));
+    assert.equal(missingPct.length, 1);
+    assert.match(missingPct[0], /progress-value-matches-text/);
+    assert.match(missingPct[0], /has no percentage written beside it/);
+
+    const mismatch = await problemsOn(bar({ text: '6% used', now: 13, width: 13 }));
+    assert.equal(mismatch.length, 1);
+    assert.match(mismatch[0], /progress-value-matches-text/);
+    assert.match(mismatch[0], /has aria-valuenow 13 but the text beside it says 6%/);
+});
+
+test('no-placeholder-names rejects stand-in aria-labels and accepts real names (CDS-C4)', async () => {
+    for (const label of ['placeholder', 'TODO', 'accessible label']) {
+        const problems = await problemsOn(`<main><button data-testid="bad-btn" aria-label="${label}">Go</button></main>`);
+        assert.equal(problems.length, 1, `label '${label}'`);
+        assert.match(problems[0], /no-placeholder-names/);
+    }
+    assert.deepEqual(await problemsOn('<main><button data-testid="ok-btn" aria-label="Credit score overview">Go</button></main>'), []);
+});
+
+test('no-button-with-href rejects buttons carrying href and accepts plain buttons and links (CDS-C4)', async () => {
+    const btnProblems = await problemsOn('<main><button data-testid="bad-btn" href="/x">Go</button></main>');
+    assert.equal(btnProblems.length, 1);
+    assert.match(btnProblems[0], /no-button-with-href/);
+
+    const roleProblems = await problemsOn('<main><span data-testid="bad-role" role="button" href="/y">Go</span></main>');
+    assert.equal(roleProblems.length, 1);
+    assert.match(roleProblems[0], /no-button-with-href/);
+
+    assert.deepEqual(await problemsOn('<main><button data-testid="ok-btn">Go</button><a data-testid="ok-link" href="/x">Link</a></main>'), []);
+});
+
+test('decorative-image-empty-alt rejects non-empty or missing alt and accepts empty alt (CDS-C4)', async () => {
+    const nonEmpty = await problemsOn('<main><img data-testid="bad-img" data-decorative alt="icon"></main>');
+    assert.equal(nonEmpty.length, 1);
+    assert.match(nonEmpty[0], /decorative-image-empty-alt/);
+
+    const missingAlt = await problemsOn('<main><img data-testid="missing-alt" data-decorative></main>');
+    assert.equal(missingAlt.length, 1);
+    assert.match(missingAlt[0], /decorative-image-empty-alt/);
+
+    assert.deepEqual(await problemsOn('<main><img data-testid="ok-img" data-decorative alt=""></main>'), []);
+});
+
+test('form-controls-follow-text-size rejects mismatched control font size and accepts inherited size (CDS-C4)', async () => {
+    const bad = await problemsOn('<main><div style="font-size:32px"><input data-testid="small-input" type="text" style="font-size:13px"></div></main>');
+    assert.equal(bad.length, 1);
+    assert.match(bad[0], /form-controls-follow-text-size/);
+
+    assert.deepEqual(
+        await problemsOn('<main><div style="font-size:32px"><input data-testid="match-input" type="text" style="font-size:inherit"></div></main>'),
+        [],
+    );
 });

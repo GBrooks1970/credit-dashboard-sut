@@ -1,4 +1,4 @@
-// version: 13 | created: 2026-10-13T11:00Z | project: credit-dashboard-sut | type: tool | language: en-GB
+// version: 14 | created: 2026-10-13T11:00Z | project: credit-dashboard-sut | type: tool | language: en-GB
 // Builds the service, starts it with test control on and a synthetic key, starts a second instance without test control
 // (for the scenario that needs the surface absent), runs the Cucumber profile against them, and always stops both
 // (design section 8, CDS-22). Run from test-harnesses/harness-serenity:  node scripts/run.mjs api|ui [feature ...]
@@ -22,6 +22,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { missingFeaturePaths, resolveFeaturePaths, zeroFinishedScenarioProblem } from './run-guards.mjs';
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const harness = path.resolve(here, '..');
 const solution = path.resolve(harness, '..', '..', 'demo-apps', 'demoapp001-dotnet-api');
@@ -41,6 +43,14 @@ if (requested === 'visual' && process.env.CI !== 'true' && process.env.VISUAL_LO
 }
 if (requested === 'visual' && features.some((f) => f !== '--update')) {
     console.error('harness: visual takes no argument but --update');
+    process.exit(1);
+}
+// Validate named feature paths before checking ports or building the UI/service so invalid arguments fail fast (CDS-C3).
+const featuresDir = path.resolve(harness, '..', '..', 'features-shared');
+const featurePaths = resolveFeaturePaths(featuresDir, features);
+const missingFeatures = missingFeaturePaths(featuresDir, requested, features);
+if (missingFeatures.length > 0) {
+    console.error(`harness: no such feature file: ${missingFeatures.map((m) => path.relative(path.resolve(harness, '..', '..'), m)).join(', ')} (the path is under features-shared/, for example api/closed-accounts)`);
     process.exit(1);
 }
 const uiProject = path.resolve(harness, '..', '..', 'demo-apps', 'demoapp001-react-ui');
@@ -138,15 +148,7 @@ if (requested === 'api' && features.length === 0) {
     }
 }
 
-// A feature that does not exist selects nothing, and Cucumber exits 0 for a run with no scenario (R2-B-09).
-const featurePaths = features.map((f) => path.resolve(harness, '..', '..', 'features-shared', f.endsWith('.feature') ? f : `${f}.feature`));
-if (requested !== 'flags' && requested !== 'visual') {
-    const missing = featurePaths.filter((f) => !fs.existsSync(f));
-    if (missing.length > 0) {
-        console.error(`harness: no such feature file: ${missing.map((m) => path.relative(path.resolve(harness, '..', '..'), m)).join(', ')} (the path is under features-shared/, for example api/closed-accounts)`);
-        process.exit(1);
-    }
-}
+// Feature paths were validated against features-shared/ above before starting builds (R2-B-09, CDS-C3).
 
 const limitMs = Number(process.env.HARNESS_TIMEOUT_MS || { api: 8, ui: 8, exit: 8, visual: 10, flags: 25 }[requested] * 60_000 || 15 * 60_000);
 /** Runs the child without blocking this process, so a signal reaches the handler above and the limit can end it. */
@@ -192,9 +194,9 @@ try {
     if (run.timedOut) console.error(`harness: the ${requested} run did not finish within ${limitMs >= 60_000 ? `${Math.round(limitMs / 60_000)} minutes` : `${Math.round(limitMs / 1000)} seconds`} and was stopped (HARNESS_TIMEOUT_MS changes the limit)`);
     if (code === 0 && (requested === 'api' || requested === 'ui')) {
         const report = path.join(harness, 'reports', `${requested}.ndjson`);
-        const finished = fs.existsSync(report) ? fs.readFileSync(report, 'utf8').split(/\r?\n/).filter((l) => l.includes('"testCaseFinished"')).length : 0;
-        if (finished === 0) {
-            console.error('harness: no scenario finished, so nothing was tested; a run that selects nothing is not a pass');
+        const zeroProblem = zeroFinishedScenarioProblem(report);
+        if (zeroProblem) {
+            console.error(zeroProblem);
             code = 1;
         }
     }

@@ -157,6 +157,38 @@ public class ParsingAndClockTests
         Assert.That((await _service.Send(HttpMethod.Get, "/reports/bureau-a/payment-history", token: await _service.Token())).StatusCode, Is.EqualTo(HttpStatusCode.OK), "the read after a refused bind");
     }
 
+    [TestCase("changes", "x")]
+    [TestCase("changes", "2026-13-01")]
+    [TestCase("changes", "2026-01-01x")]
+    [TestCase("searches", "x")]
+    [TestCase("searches", "2026-13-01")]
+    [TestCase("searches", "2026-01-01x")]
+    public async Task An_override_with_a_change_or_search_date_that_is_not_a_date_is_a_422_at_bind_and_never_a_fault_later(string list, string value)
+    {
+        var item = list == "changes"
+            ? new JsonObject { ["id"] = "chg_bad01", ["title"] = "Balance moved", ["sentiment"] = "neutral", ["impact"] = "low", ["date"] = value }
+            : new JsonObject { ["id"] = "srch_bad01", ["kind"] = "hard", ["organisation"] = "Lender Z", ["purpose"] = "Credit card application", ["date"] = value };
+        var body = new JsonObject
+        {
+            ["persona"] = "drilldown",
+            ["overrides"] = new JsonObject
+            {
+                ["bureaux"] = new JsonArray
+                {
+                    new JsonObject { ["id"] = "bureau-a", [list] = new JsonArray { item } },
+                },
+            },
+        }.ToJsonString();
+        var response = await _service.Control(HttpMethod.Put, "/users/alex/persona", body);
+        var text = await response.Content.ReadAsStringAsync();
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.UnprocessableEntity), text);
+        Assert.That(text, Does.Contain("not a date"));
+        var token = await _service.Token();
+        Assert.That((await _service.Send(HttpMethod.Get, "/reports/bureau-a/overview", token: token)).StatusCode, Is.EqualTo(HttpStatusCode.OK), "overview after refused bind");
+        Assert.That((await _service.Send(HttpMethod.Get, "/reports/bureau-a/changes", token: token)).StatusCode, Is.EqualTo(HttpStatusCode.OK), "changes after refused bind");
+        Assert.That((await _service.Send(HttpMethod.Get, "/reports/bureau-a/searches?kind=hard", token: token)).StatusCode, Is.EqualTo(HttpStatusCode.OK), "searches after refused bind");
+    }
+
     // ---- R2-A-06: a signed year or page
 
     [TestCase("/reports/bureau-a/payment-history?year=%2B2025", 200, 2025)]

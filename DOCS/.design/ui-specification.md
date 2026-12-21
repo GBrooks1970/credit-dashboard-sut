@@ -1,6 +1,7 @@
 ---
-version: 42
+version: 43
 created: 2026-10-14T09:43Z
+updated: 2026-12-20T20:35Z
 supersedes: v10 (2026-10-07T12:50Z); earlier versions are in git history (DR-040)
 project: credit-dashboard-sut
 type: ui-spec
@@ -12,6 +13,7 @@ language: en-GB
 **Status:** Normative since Phase 0 was accepted on 5 October 2026 (DR-038); changes are recorded in the lines below
 **Data source:** the API contract only ([`DOCS/.architecture/openapi.yaml`](../.architecture/openapi.yaml)), through a generated typed client
 **Companion:** [API specification](api-specification.md) · [UI feature spec: My Profile](ui-feature-profile.md) · [Page survey](page-survey.md)
+**Changes in v43:** CDS-MAINT-01 (R-01, R-08): `react-router` updated to `8.5.4` and `vite` patched to `8.3.7`; section 3 reconciles the shipped `Routing`, `Data`, `Styling`, and `Charts` architecture rows to `Accepted`.
 **Changes in v40:** CDS-48 (slice 5): section 9 says that `VISUAL_LOCAL_TRY=1` compares with throw-away images the developer first makes with `--update` (B-12).
 **Changes in v42:** CDS-48 round 2 (slice B): section 9's table describes the rules as they are now (three reasons for a bar, the drawn width inside the track's border, a name with a limit, the value of a chart row as its last cell, two messages for an empty cell and for a cell with no figure), and lists what the rules do not see (C-05).
 **Changes in v41:** CDS-48 round 2 (slice A): section 9 says the visual check is 34 images in which the fixed tab bar is hidden only in the 375 px whole-page shots, and that the bar's own two images are the screen at the top of the overview with the bar at its foot; and what the 0.1 colour distance lets through (a change of one channel by 10 steps; a brightness change of up to about 26 levels in every channel).
@@ -76,12 +78,12 @@ Out of scope: real branding, real lenders, open-banking flows, offers and market
 
 | Concern | Decision | Status |
 | --- | --- | --- |
-| Framework | React with Vite and TypeScript: `react` and `react-dom` 19.3.0, `vite` 8.3.4, `@vitejs/plugin-react` 6.1.2, TypeScript 5.9.3 (aligned with `packages/api-client`), exact pins in the UI's `package.json` when it is scaffolded, taking the latest patch on that day (DR-044) | Accepted (DR-003, DR-044) |
-| Routing | Client-side router; deep links work on refresh | Proposed |
+| Framework | React with Vite and TypeScript: `react` and `react-dom` 19.3.0, `vite` 8.3.7 (patched from 8.3.4 in CDS-MAINT-01), `@vitejs/plugin-react` 6.1.2, TypeScript 5.9.3 (aligned with `packages/api-client`), exact pins in the UI's `package.json` (DR-044) | Accepted (DR-003, DR-044) |
+| Routing | Client-side router (`react-router` 8.5.4); deep links work on refresh | Accepted |
 | Hosting | The built UI is served by the service from the same origin (static files at `/`, the API under `/api/v1`); development uses the Vite dev server with a proxy to port 4000; no CORS (brief 11 D2) | Accepted |
-| Data | Generated client `packages/api-client` (`openapi-typescript` 7.13.0 types, `openapi-fetch` 0.17.0, DR-043), base URL per environment (DR-039); query cache with retry off in test mode | Accepted (client); Proposed (cache) |
-| Styling | Design tokens in CSS custom properties; light and dark themes | Proposed |
-| Charts | Hand-built SVG components, so the accessibility tree is under our control | Proposed |
+| Data | Generated client `packages/api-client` (`openapi-typescript` 7.13.0 types, `openapi-fetch` 0.17.0, DR-043), base URL per environment (DR-039); pages fetch directly via `useResource` with latest-request-wins cancellation and no separate query cache library | Accepted |
+| Styling | Design tokens in CSS custom properties; light and dark themes | Accepted |
+| Charts | Hand-built SVG components, so the accessibility tree is under our control | Accepted |
 | Bug flags | A test build reads `GET /__test/state` once at start with the control key the harness supplies (browser local storage, `cds.testControlKey`, set before the page loads); the public build contains none of this code (brief 13 D1, DR-064) | Accepted |
 
 ## 4. Global conventions

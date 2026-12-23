@@ -1,15 +1,17 @@
 ---
 version: 1
 created: 2026-12-23T17:51Z
-updated: 2026-12-23T18:15Z
+updated: 2026-12-23T21:50Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-MAINT-02
-status: in-progress
+status: implemented
 approved: "2026-12-23"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-23"
+pull-request: https://github.com/GBrooks1970/credit-dashboard-sut/pull/159
+merge-commit: 7655a0298b50e1e0161a075a22d6d362d2925868
 language: en-GB
 ---
 
@@ -128,9 +130,15 @@ One pull request, merged only on the owner's separate decision. After the merge,
 
 The project owner approved version 1 on 2026-12-23, replying "Approve both" to this plan and its sibling in the other repository, with the recommended options: D1 (a) and D2 (a). The approval covers the scope above, the push and one pull request. The merge needs a separate owner decision.
 
+The owner authorised that merge separately on 2026-12-23, replying "Merge PR 159".
+
 ## Outcome
 
-**2026-12-23, implemented and verified locally.** Only the three planned versions changed. All local checks passed, and both negative controls failed as intended. Details are in the [implementation log](../implementation-logs/2026-12-23_cds-maint-02-parse5-axios-advisories.md).
+**2026-12-23, implemented, merged and verified on `main`.** Only the three planned versions changed. All local checks passed, and both negative controls failed as intended. Details are in the [implementation log](../implementation-logs/2026-12-23_cds-maint-02-parse5-axios-advisories.md).
 
   - **Difference from the plan.** Pull request #158 merged before this work was pushed, so the branch was rebased onto `4b8c698`. Nothing needed reconciling.
-  - **Outstanding.** Hosted checks (including the bug-flag proof, the visual check and the Serenity report), the owner's merge decision, and an audit run on `main` after the merge.
+  - **Hosted review.** All seven applicable checks passed on `d508fcf`, including the bug-flag proof, the visual check and the Serenity report ([`CI`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51404247536), [`Visual`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51404246814), [`Dependency audit`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51404247266)).
+  - **Merge.** [#159](https://github.com/GBrooks1970/credit-dashboard-sut/pull/159) merged at 2026-12-23T21:31:28Z as `7655a02`. The merged tree is identical to the reviewed head.
+  - **Main verification.** On `7655a02`, [`CI`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51442855069) passed, with 30 of 30 bug flags caught and the site deployed. [`Visual`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51442855005) passed with no baseline change. The manual [`Dependency audit`](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/51442871366) reported 0 policy breaches.
+  - **Published site.** `/` and `/report/` returned HTTP 200. Both files were last modified at 21:38 UTC, after the merge, and the report was generated at 21:37.
+  - **Remaining condition.** The axios override stays until the harness moves to Serenity/JS `3.49.2` or later (`DR-069`).

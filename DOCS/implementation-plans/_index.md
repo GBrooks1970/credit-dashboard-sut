@@ -1,7 +1,7 @@
 ---
-version: 42
+version: 43
 created: 2026-10-14T15:28Z
-updated: 2026-12-23T18:15Z
+updated: 2026-12-23T21:50Z
 project: credit-dashboard-sut
 type: implementation-plan-index
 language: en-GB
@@ -13,7 +13,7 @@ Every implementation plan is written to a file here before implementation starts
 
 | Plan | Item | Presented | Status | Delivered |
 |---|---|---|---|---|
-| [CDS-MAINT-02 parse5 and axios advisories v1](2026-12-23_cds-maint-02-parse5-axios-advisories.md) | CDS-MAINT-02 | 2026-12-23 | in progress, approved by the project owner on 2026-12-23 (v1, D1 (a), D2 (a)). Awaiting merge | in-progress |
+| [CDS-MAINT-02 parse5 and axios advisories v1](2026-12-23_cds-maint-02-parse5-axios-advisories.md) | CDS-MAINT-02 | 2026-12-23 | implemented, approved by the project owner on 2026-12-23 (v1, D1 (a), D2 (a)). Project remains closed. | 2026-12-23 via [PR #159](https://github.com/GBrooks1970/credit-dashboard-sut/pull/159) (`7655a02`); `CI` run `51442855069`, `Visual` run `51442855005` and `Dependency audit` run `51442871366` passed |
 | [CDS-MAINT-01 narrow post-closure maintenance v1](2026-12-15_cds-maint-01-narrow-maintenance.md) | CDS-MAINT-01 (`R-01`, `D6`, `CDS-C3`, `CDS-C4`, `R-03`, `R-04`, `R-08`) | 2026-12-15 | implemented (approved by Gary Brooks on 2026-12-16, v1, D1 to D4 as recommended under XPS-01). Project returns to closed. | 2026-12-21 via [PR #156](https://github.com/GBrooks1970/credit-dashboard-sut/pull/156) (`3f4b974`); `CI` run `50840782380` & `Visual` run `50840782485` passed |
 | [CDS-C1 and CDS-C2 empty-input gates v1](2026-12-14_cds-c1-c2-empty-input-gates.md) | CDS-C1, CDS-C2 | 2026-12-14 | implemented, approved by the project owner on 2026-12-14 (D1 to D5 as recommended) as a scoped exception. Project remains closed. | #152, `67f2087`; #153, `1ca9de9` |
 | [Standalone documentation workflow v1](2026-12-08_lifecycle-pilots-workflow.md) | LIFECYCLE-PILOTS | 2026-12-08 | implemented within the approved documentation scope. Project remains closed. | [PR 147](https://github.com/GBrooks1970/credit-dashboard-sut/pull/147) merged 2026-12-08 at `8e1f44d`. [Main CI passed](https://github.com/GBrooks1970/credit-dashboard-sut/actions/runs/48107524188). |

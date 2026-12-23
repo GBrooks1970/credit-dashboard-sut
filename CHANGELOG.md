@@ -2,6 +2,10 @@
 
 All notable changes to this project. Dates are UTC.
 
+## 2026-12-23: the Kanban drift check runs in CI (portfolio P-13)
+
+- `portfolio-kanban-generator` `1.2.0 -> 1.2.1`. Under 1.2.0 the check exited 0 on Linux without checking anything, because the npm script starts the command through a symlink (portfolio-prompts PP-43). The board is unchanged (48 of 48 Done), and the project stays closed. Approved by the owner on 2026-12-23 as portfolio decision brief 2, G2 option 1.
+
 ## 2026-12-20: CDS-MAINT-01, narrow post-closure maintenance (R-01, D6, CDS-C3, CDS-C4, R-03, R-04, R-08)
 
 - **Dependencies (`R-01`):** Upgraded `react-router` `8.4.0 -> 8.5.4` (clearing live HIGH production advisories `GHSA-2rq8-3rm6-2w8f` and `GHSA-qhgm-jj2j-75wj`), patched `vite` `8.3.4 -> 8.3.7` (clearing newly disclosed CRITICAL dev advisory `GHSA-p4f5-76q4-ffq7`), and refreshed fixable lockfiles across `demo-apps/demoapp001-react-ui`, `fixtures`, `test-harnesses/harness-serenity`, and root `.` (`0` production advisories across all 5 Node packages; `0` `.NET` NuGet advisories across all 4 projects; `0` full in `fixtures`, `packages/api-client`, and `demoapp001-react-ui`).

@@ -2,6 +2,10 @@
 
 All notable changes to this project. Dates are UTC.
 
+## 2026-12-23: CDS-MAINT-02, the parse5 and axios advisories
+
+- Two High advisories in development dependencies failed the dependency audit. `parse5` `8.0.1 -> 8.1.1` in the UI lockfile clears GHSA-wp8c-jm64-5g84. An override of `axios` `1.20.0 -> 1.21.0` in the harness clears GHSA-6746-99mh-37fc (DR-069). No audit exception was added, and the project stays closed.
+
 ## 2026-12-23: the Kanban drift check runs in CI (portfolio P-13)
 
 - `portfolio-kanban-generator` `1.2.0 -> 1.2.1`. Under 1.2.0 the check exited 0 on Linux without checking anything, because the npm script starts the command through a symlink (portfolio-prompts PP-43). The board is unchanged (48 of 48 Done), and the project stays closed. Approved by the owner on 2026-12-23 as portfolio decision brief 2, G2 option 1.

@@ -33,7 +33,7 @@
     "@stoplight/prism-cli": "5.16.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "portfolio-kanban-generator": "1.2.0",
+    "portfolio-kanban-generator": "1.2.1",
     "yaml": "2.9.1"
   }
 }

@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-23T17:51Z
-updated: 2026-12-23T17:55Z
+updated: 2026-12-23T18:15Z
 project: credit-dashboard-sut
 type: implementation-plan
 item: CDS-MAINT-02
-status: approved
+status: in-progress
 approved: "2026-12-23"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
@@ -130,4 +130,7 @@ The project owner approved version 1 on 2026-12-23, replying "Approve both" to t
 
 ## Outcome
 
-Pending.
+**2026-12-23, implemented and verified locally.** Only the three planned versions changed. All local checks passed, and both negative controls failed as intended. Details are in the [implementation log](../implementation-logs/2026-12-23_cds-maint-02-parse5-axios-advisories.md).
+
+  - **Difference from the plan.** Pull request #158 merged before this work was pushed, so the branch was rebased onto `4b8c698`. Nothing needed reconciling.
+  - **Outstanding.** Hosted checks (including the bug-flag proof, the visual check and the Serenity report), the owner's merge decision, and an audit run on `main` after the merge.

@@ -1,7 +1,7 @@
 ---
-version: 23
+version: 24
 created: 2026-10-09T11:20Z
-updated: 2026-12-20T20:35Z
+updated: 2026-12-23T18:15Z
 project: credit-dashboard-sut
 type: design
 item: CDS-22
@@ -234,7 +234,7 @@ These are the probes the plan requires, each expected to fail and then reverted;
 - **Layout:** `src/api/hooks.ts` (moved from `src/support/hooks.ts`) and `src/ui/hooks.ts` hold each profile's Before and After; `src/support/common-hooks.ts` loads the contract and sets the timeout for both; `src/support/actors.ts` holds the Stage Manager name. The `ui` profile imports `src/support`, `src/ui` and `src/steps/arrange.steps.ts` (persona and clock Givens); UI steps are in `src/ui/steps/`. `cucumber.mjs` has `api`, `ui`, `select-api` and `select-ui` (named features).
 - **Abilities:** the stage manager keeps `ControlTheTestEnvironment`; each user has Serenity/JS `BrowseTheWebWithPlaywright` on a headless Chromium launched once per run. Elements are found by `data-testid` (`byTestId`), the hooks of UI specification 4.1.
 - **Runner:** `node scripts/run.mjs ui` builds the UI (installing it first if needed), starts the service with `UI_DIRECTORY` set to `demo-apps/demoapp001-react-ui/dist`, and runs the profile against `HARNESS_UI_URL` (the service's own address). `HARNESS_BROWSER_PATH` points to a Chromium already on the machine; CI installs the one Playwright 1.64 wants (the local Chromium 1243 differs from the revision 1248 that 1.64 expects, and no browser was downloaded for this slice).
-- **Pins:** Serenity/JS 3.49.0 (core, cucumber, assertions, console-reporter, web, playwright) with Playwright 1.64.0.
+- **Pins:** Serenity/JS 3.49.0 (core, cucumber, assertions, console-reporter, web, playwright) with Playwright 1.64.0. Since 2026-12-23 an npm override holds `axios` at 1.21.0 until Serenity/JS moves to 3.49.2 or later (DR-069).
 - **Selected scenarios:** the `ui` profile lists only the feature files a slice has implemented: U1 has `ui/login.feature` (3 scenarios).
 
 ## 21. The overview steps (CDS-32, 2026-10-13)
